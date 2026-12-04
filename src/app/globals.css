@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #f6f1e6;
+  --color-card: #fffcf5;
+  --color-ink: #181612;
+  --color-green: #1f6b3a;
+  --color-green-dark: #17532d;
+  --color-tomato: #c43423;
+  --color-grey: #5a544a;
+  --color-line: #d6cdbc;
+}
+
+@theme inline {
+  --font-display: var(--font-archivo-black), "Arial Black", sans-serif;
+  --font-sans: var(--font-fira-sans), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+html {
+  background: var(--color-cream);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+@layer components {
+  .btn-primary {
+    display: inline-flex;
+    min-height: 3.5rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    background: var(--color-green);
+    padding: 0.75rem 1.5rem;
+    font-weight: 700;
+    font-size: 1.125rem;
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 120ms;
+  }
+  .btn-primary:hover {
+    background: var(--color-green-dark);
+  }
+  .btn-primary:disabled {
+    cursor: wait;
+    opacity: 0.75;
+  }
+
+  .field {
+    display: block;
+    width: 100%;
+    min-height: 3rem;
+    border: 2px solid var(--color-line);
+    border-radius: 0.875rem;
+    background: var(--color-card);
+    padding: 0.625rem 0.875rem;
+    font-size: 1rem; /* 16px stops iOS zooming into the field */
+    color: var(--color-ink);
+  }
+  .field:focus-visible {
+    border-color: var(--color-ink);
+    outline-offset: 1px;
+  }
+  .field[aria-invalid="true"] {
+    border-color: var(--color-tomato);
+  }
+  .field::placeholder {
+    color: #6b6458;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
