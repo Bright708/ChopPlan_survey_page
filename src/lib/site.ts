@@ -1,5 +1,5 @@
 // TODO: replace with the real address before launch (shown on /privacy).
-export const CONTACT_EMAIL = "[CONTACT EMAIL]";
+export const CONTACT_EMAIL = "owurakufrimpong772@gmail.com";
 
 export const SITE_NAME = "ChopPlan";
 export const SITE_TITLE = "ChopPlan: a week of meals for your budget";
